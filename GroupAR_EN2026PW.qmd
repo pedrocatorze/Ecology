@@ -1,0 +1,427 @@
+---
+title: 'Practical work: formulate an ecological question and collect the data to answr it'
+subtitle: "Exploring the effect of light and salinity on root growth"
+author: "Provide your group name here as in Group AR: Bernardo Lavado, Mariana Capela, Pedro Catorze and Sofia Rocha"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+toc: true
+number-sections: true
+colorlinks: true
+format:
+  html: 
+    code-fold: true
+    html-math-method: katex
+    self-contained: true
+  pdf: 
+    geometry: 
+      - top=30mm
+      - left=20mm
+  docx: default
+editor: visual
+csl: mee.csl
+bibliography: ENrefs.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Introduction (3/20)
+
+A germinação e o desenvolvimento inicial das plantas constituem etapas fundamentais do seu ciclo de vida, condicionando o estabelecimento dos indivíduos e, consequentemente, a distribuição e a abundância das populações vegetais. Estes processos são influenciados por diversos fatores ambientais, como a disponibilidade de água, a temperatura, a luminosidade e a salinidade, bem como por características intrínsecas das sementes.
+
+A salinidade constitui um fator de stress abiótico que pode comprometer a germinação e o crescimento vegetal. A presença de sais no meio reduz o potencial hídrico, dificultando a absorção de água pelas sementes, e pode provocar toxicidade iónica, interferindo com os processos metabólicos associados à germinação e ao desenvolvimento radicular.
+
+A luz desempenha também um papel importante na regulação da germinação e do desenvolvimento inicial das plantas, embora a resposta à luminosidade varie entre espécies. Para além dos fatores ambientais, características morfológicas das sementes, como o seu tamanho, poderão influenciar o crescimento inicial, uma vez que sementes de maiores dimensões podem apresentar uma maior quantidade de reservas nutritivas.
+
+A lentilha (*Lens culinaris*) é uma espécie pertencente à família Fabaceae, com elevada importância agrícola e alimentar, cujo estudo permite explorar a influência de diferentes condições ambientais no desenvolvimento vegetal.
+
+Neste contexto, o nosso trabalho pretende avaliar a influência da disponibilidade de luz e de diferentes concentrações de cloreto de sódio (NaCl) na germinação e no crescimento radicular das lentilhas, assim como investigar a existência de uma associação entre o diâmetro inicial das sementes e o comprimento da raiz. Através de uma abordagem experimental e da análise quantitativa dos dados, pretende-se compreender de que forma fatores ambientais e características individuais das sementes condicionam o desenvolvimento inicial desta espécie.
+
+## Some tips
+
+These papers here might provide help and guidance for your task.
+
+- @Baillie2022 - how to start looking at the data
+
+- @Popovic2024 - overarching principles for reliable statistical ecology
+
+- @Zuur2009 - how to explore data before proper analysis
+
+- @Zuur2016 - how to report results from a regression analysis
+
+- @Broman2017 - how to organize data for further analysis
+
+These papers also provide a way for me to show you hot to have automatic references in this report. For that to happen, all the work you cite must be included in the file `ENrefs.bib`, in the bibtext format. This file as well as a formatting file `mee.cls` must be in the same folder as the quarto `.qmd` file. If you do not have a reference manager that handles `.bib` format, this is the time to get one. JABREF <https://www.jabref.org/>is a free reliable option.
+
+## The question (1/20)
+
+De que forma a disponibilidade de luz e a concentração de cloreto de sódio (NaCl) influenciam a germinação e o crescimento radicular das lentilhas (*Lens culinaris*) e qual a relação entre o diâmetro inicial das sementes e o comprimento da raiz?
+
+## The data (1/20)
+
+- the data .xlsx: GroupAR_EN2026PW.xlsx
+- the metadata .txt: GroupAR_EN2026.txt
+- this report compiled as a .pdf (preferred): GroupAR_EN2026.pdf
+
+The data and all the files, including all the code, used for this project should be hosted in a github repository. This should be created under any user (if one of you has an account, use it, if not, one of you must create one) and then in a repository named `Group*_EN2026PW.txt` where the "\*" is replaced by your moodle based group name.
+
+- Y response (continuous): Comprimento da raiz (mm), medido no final de cada ensaio experimental. Variável resposta quantitativa contínua, utilizada para avaliar o desenvolvimento radicular.
+
+- X1 explanatory (binary): Disponibilidade de luz. Variável explicativa qualitativa binária, constituída por dois níveis: presença e ausência de luz.
+
+- X2 explanatory (categorical): Concentração de cloreto de sódio (NaCl) na solução utilizada. Apesar de ser originalmente uma variável quantitativa, foi considerada uma variável categórica no contexto do desenho experimental, com cinco níveis: 0%, 0,05%, 0,1%, 0,25% e 0,5%. A concentração de 0% corresponde ao grupo de controlo.
+
+- X3 explanatory (continuous): Diâmetro inicial da semente (mm), medido antes do início de cada ensaio.
+
+- Y2 response (continuous): Germinação. Variável resposta qualitativa binária, que indica se a semente germinou (1) ou não germinou (0) durante o período experimental.
+
+- X4 explanatory (categorical): Variável categórica nominal que identifica o ensaio experimental (ensaio 1 ou ensaio 2), permitindo distinguir experiências realizadas em momentos diferentes e com diferentes concentrações de NaCl.
+
+# Methods (3/20)
+
+Foram realizados dois ensaios experimentais, com duração de seis dias cada, utilizando sementes de lentilha (*Lens culinaris*) provenientes da mesma embalagem, de modo a reduzir a variabilidade associada à sua proveniência. As sementes foram selecionadas e distribuídas aleatoriamente pelos recipientes, independentemente do seu diâmetro inicial, minimizando possíveis enviesamentos de seleção.
+
+Adotou-se um desenho experimental fatorial, combinando duas condições de luminosidade (presença e ausência de luz) com três concentrações de NaCl por ensaio.
+
+No primeiro ensaio, iniciado a 3 de novembro, utilizaram-se 180 sementes, distribuídas por 60 recipientes, com três sementes por recipiente e dez recipientes por combinação experimental. As concentrações de NaCl utilizadas foram 0%, 0,25% e 0,5%.
+
+Perante a ausência de germinação nos tratamentos salinos, realizou-se um segundo ensaio, iniciado a 9 de novembro, com concentrações inferiores (0%, 0,05% e 0,1%), utilizando 144 sementes distribuídas por 48 recipientes, com oito recipientes por combinação experimental.
+
+A concentração de 0% de NaCl constituiu o controlo experimental. Para minimizar possíveis fatores de confundimento, utilizaram-se duas camadas de papel absorvente por recipiente, mantendo-se constantes o número de sementes, o volume de solução (1 mL de manhã e à noite), a frequência de rega e a divisão onde decorreu a experiência.
+
+O diâmetro inicial das sementes e o comprimento final das raízes foram medidos com um paquímetro. Considerou-se germinada qualquer semente que apresentasse uma radícula visível.
+
+Cada recipiente constituiu uma unidade experimental relativamente ao tratamento salino e cada semente uma unidade de observação. A utilização de vários recipientes por tratamento permitiu assegurar replicação experimental. Contudo, as sementes do mesmo recipiente não constituem réplicas independentes. Adicionalmente, a utilização de uma única caixa por concentração na condição de escuro poderá comprometer a independência dos recipientes e introduzir fatores de confundimento na avaliação do efeito da luz.
+
+## Read the data in (1/20)
+
+```{r}
+#Descarregar o documento Excel com os dados das lentilhas
+
+library(readxl)
+GroupAR_EN2026PW <- read_excel("C:/Users/lavad/Downloads/Material4autoT1/ECOLOGIA NUMÉRICA/Projeto_Lentilhas/GroupAR_EN2026PW.xlsx")
+View(GroupAR_EN2026PW)
+str(GroupAR_EN2026PW)
+```
+
+# Exploratory Data Analysis (4/20)
+
+*Explore the data visually and describe it using plots and summary statistics that you think are relevant, in particular highlighting results that might be relevant for your research question. No modelling or analysis is required/expected, but you can have models or analysis if you want.*
+
+*Include in here at the very least 3 graphics: y\~X1; Y\~X2 and Y\~X3, with appropriate labels, units and captions.*
+
+**TESTES ESTATÍSTICOS E GRÁFICOS DOS SLIDES 5 (GERMINAÇÃO), 6 (LUZ) E 7 (DIÂMETRO INICIAL)**
+
+Como as 3 lentilhas do mesmo recipiente não são réplicas independentes, a germinação (slide 5) é analisada por **recipiente**. No slide 7 usa-se a semente como observação, com o recipiente como efeito aleatório no modelo.
+
+```{r}
+#install.packages("lmerTest")
+library(lmerTest)
+
+d <- read.csv("dados_lentilhas.csv")  
+
+# dados completos dos 2 ensaios (do Excel "Dados individuais")
+d$rec <- paste(d$ensaio, d$luz, d$nacl, d$recipiente)   
+# identifica cada recipiente
+
+# Confirmar que os dois ensaios têm germinação e raiz preenchidas (sem NA)
+table(d$ensaio, d$germ, useNA = "ifany")
+stopifnot(!anyNA(d$germ), !anyNA(d$raiz))
+str(d)
+```
+
+## Efeito do sal (com NaCl vs. sem NaCl)
+
+**Estes testes estão representados no slide 5 da apresentação final e têm como objetivo comprovar se existem diferenças estatísticas signifivativas no crescimento das raízes das lentilhas em plantações com diferentes concentrações de NaCl, de modo a assumir se a salinidade afeta diretamente o crescimento das raízes.**
+
+```{r}
+# Número de sementes que germinaram (1) ou não (0), com e sem NaCl
+table(NaCl_maior_0 = d$nacl > 0, germinou = d$germ)
+
+# Criar uma tabela com 1 linha por recipiente (nº de sementes germinadas, de 0 a 3)
+rec <- aggregate(germ ~ rec + ensaio + luz + nacl, data = d, FUN = sum)
+
+# Nº de recipientes por nº de sementes germinadas, com e sem NaCl
+table(NaCl_maior_0 = rec$nacl > 0, germinadas = rec$germ)
+```
+
+*Nos recipientes COM NaCl (72 recipientes, 216 sementes) nenhuma semente germinou. Nos recipientes SEM NaCl (36 recipientes, 108 sementes) germinaram 96 sementes (89%) e todos os recipientes tiveram pelo menos 2 sementes germinadas.*
+
+```{r}
+# A germinação é uma contagem (0 a 3 por recipiente), por isso não se testa a normalidade.
+# Compara-se a proporção de recipientes com germinação através do teste exato de Fisher
+fisher.test(table(rec$nacl > 0, rec$germ > 0))
+```
+
+*Uma vez que obtemos um p-value \< 2.2e-16 \<\< 0.05, existem diferenças estatisticamente significativas na germinação com e sem NaCl.*
+
+*Biologicamente falando, o NaCl impede a germinação das lentilhas, mesmo na concentração mais baixa testada (0.05%).*
+
+```{r}
+#Criar um subset para cada um dos ensaios
+d <- read.csv("dados_lentilhas.csv")
+e1 <- subset(d, ensaio == 1)
+e2 <- subset(d, ensaio == 2)
+```
+
+```{r}
+par(mfrow = c(1, 2), oma = c(3, 0, 0, 0), mar = c(4, 4, 3, 1))
+barplot(tapply(e1$germ, list(e1$luz, e1$nacl), mean) * 100, beside = TRUE,
+        col = c("#F0B232", "#2B3A55"), ylim = c(0, 100),
+        main = "Ensaio 1", xlab = "NaCl (%)", ylab = "Germinação (%)")
+barplot(tapply(e2$germ, list(e2$luz, e2$nacl), mean) * 100, beside = TRUE,
+        col = c("#F0B232", "#2B3A55"), ylim = c(0, 100),
+        main = "Ensaio 2", xlab = "NaCl (%)", ylab = "Germinação (%)")
+par(fig = c(0, 1, 0, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0), new = TRUE)
+plot(0, 0, type = "n", bty = "n", xaxt = "n", yaxt = "n")
+legend("bottom",
+       legend = c("Com luz", "Sem luz"),
+       fill = c("#F0B232", "#2B3A55"),  horiz = TRUE,  bty = "n",  cex = 1.1)
+```
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+## Efeito da luz (com luz vs. sem luz)
+
+**Estes testes estão representados no slide 6 da apresentação final e têm como objetivo comprovar se existem diferenças estatísticas signifivativas no crescimento das raízes das lentilhas em condições de luz e escuridão, de modo a assumir se a luz afeta diretamente o crescimento das raízes.**
+
+```{r}
+#Criar um subset para cada um dos ensaios
+ensaio_1 <- subset(GroupAR_EN2026PW, Ensaio == 1)
+ensaio_2 <- subset(GroupAR_EN2026PW, Ensaio == 2)
+View(ensaio_1)
+View(ensaio_2)
+```
+
+```{r}
+#Verificar se os valores do Ensaio 1 seguem uma distribuição normal através do Teste de Shapiro
+Teste_Ensaio_1 <- by(ensaio_1$`Raiz registada (mm)`, ensaio_1$Luz, shapiro.test)
+Teste_Ensaio_1
+```
+
+*Ambas as condições seguem uma distribuição NÃO NORMAL, pois temos ambos os p-value \<\< 0.05 (c/luz = 1.27e-13; s/luz = 5.19e-14)*
+
+```{r}
+#Segue-se então o teste de Wilcox para distribuição NÃO NORMAL
+Teste_Wilcox_Ensaio_1 <- wilcox.test(ensaio_1$`Raiz registada (mm)` ~ ensaio_1$Luz)
+Teste_Wilcox_Ensaio_1
+```
+
+*Uma vez que obtemos um p-value = 0.3533 \>\> 0.05, não existem diferenças estatisticamente significativas para os crescimentos nas condições de presença e ausência de luz no respetivo ensaio (1).*
+
+*Biologicamente falando, a presença ou ausência de luz não afeta diretamente o crescimento das raízes.*
+
+```{r}
+#Verificar se os valores do Ensaio 2 seguem uma distribuição normal através do Teste de Shapiro
+Teste_Ensaio_2 <- by(ensaio_2$`Raiz registada (mm)`, ensaio_2$Luz, shapiro.test)
+Teste_Ensaio_2
+```
+
+*Ambas as condições seguem uma distribuição NÃO NORMAL, pois temos ambos os p-value \<\< 0.05 (c/luz = 1.93e-12; s/luz = 3.84e-12)*
+
+```{r}
+#Segue-se então o teste de Wilcox para distribuição NÃO NORMAL
+Teste_Wilcox_Ensaio_2 <- wilcox.test(ensaio_2$`Raiz registada (mm)` ~ ensaio_2$Luz)
+Teste_Wilcox_Ensaio_2
+```
+
+*Uma vez que obtemos um p-value = 0.4584 \>\> 0.05, não existem diferenças estatisticamente significativas para os crescimentos nas condições de presença e ausência de luz no respetivo ensaio (2).*
+
+*Biologicamente falando, a presença ou ausência de luz não afeta diretamente o crescimento das raízes.*
+
+```{r}
+par(mfrow = c(1, 2), oma = c(3, 0, 0, 0), mar = c(4, 4, 3, 1))
+barplot(tapply(ensaio_1$`Raiz registada (mm)`, ensaio_1$Luz, mean), col= c("#F0B232", "#2B3A55"),ylim = c(0, 10), main= "Ensaio 1 (total)", xlab = "Luz", ylab = "Germinação")
+
+barplot(tapply(ensaio_2$`Raiz registada (mm)`, ensaio_2$Luz, mean), col= c("#F0B232", "#2B3A55"),ylim = c(0, 10), main= "Ensaio 2 (total)", xlab = "Luz", ylab = "Germinação")
+par(fig = c(0, 1, 0, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0), new = TRUE)
+plot(0, 0, type = "n", bty = "n", xaxt = "n", yaxt = "n")
+legend("bottom",
+       legend = c("Com luz", "Sem luz"),
+       fill = c("#F0B232", "#2B3A55"),  horiz = TRUE,  bty = "n",  cex = 1.1)
+```
+
+\_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_ \_
+
+**Após fazermos os testes para ambos os ensaios com os dados TOTAIS, também afetados pela presença ou ausência de NaCl na plantação, iremos aplicar os mesmos testes de efeito da luz, para ambos os ensaios, mas desta vez apenas com as sementes SEM NaCl, uma vez que foram as únicas que germinaram.**
+
+**Para tal, filtramos os zeros dos dados "Raíz Registada (mm)".**
+
+```{r}
+#Criar um subset para cada um dos ensaios, filtrando os valores nulos da presença de NaCl
+ensaio_1_sem_zeros <- subset(ensaio_1, `Raiz registada (mm)` > 0)
+ensaio_2_sem_zeros <- subset(ensaio_2, `Raiz registada (mm)` > 0)
+View(ensaio_1_sem_zeros)
+View(ensaio_2_sem_zeros)
+```
+
+```{r}
+#Verificar se os valores do Ensaio 1 (sem zeros) seguem uma distribuição normal através do Teste de Shapiro
+Teste_E1_sem_zeros <- by(ensaio_1_sem_zeros$`Raiz registada (mm)`, ensaio_1_sem_zeros$Luz, shapiro.test)
+Teste_E1_sem_zeros
+```
+
+*Neste caso já se verifica uma diferença na distribuição dos dados na presença e ausência de luz.*
+
+*Para a condição "COM luz", obtem-se um p-value = 0.42 \>\> 0.05, logo, os dados seguem uma distribuição NORMAL.*
+
+*Para a condição "SEM luz", obtem-se um p-value = 0.003 \<\< 0.05, logo, os dados seguem uma distribuição NÃO NORMAL.*
+
+```{r}
+#Uma vez que uma das condições falha a normalidade, aplica-se o teste de Wilcox
+Teste_Wilcox_Ensaio_1_sem_zeros <- wilcox.test(ensaio_1_sem_zeros$`Raiz registada (mm)` ~ ensaio_1_sem_zeros$Luz)
+Teste_Wilcox_Ensaio_1_sem_zeros
+```
+
+*Uma vez que obtemos um p-value = 1.22e-06 \<\< 0.05, podemos concluir que EXISTEM diferenças estatisticamente significativas para os diferentes crescimentos nas condições de presença e ausência de luz no respetivo ensaio (1).*
+
+*Biologicamente falando, a presença ou ausência de luz AFETA diretamente o crescimento das raízes.*
+
+```{r}
+#Verificar se os valores do Ensaio 2 (sem zeros) seguem uma distribuição normal através do Teste de Shapiro
+Teste_Ensaio_2_sem_zeros <- by(ensaio_2_sem_zeros$`Raiz registada (mm)`, ensaio_2_sem_zeros$Luz, shapiro.test)
+Teste_Ensaio_2_sem_zeros
+```
+
+*No caso do Ensaio 2*, *ambas as condições seguem uma distribuição NORMAL, pois temos ambos os p-value \<\< 0.05 (c/luz = 0.37; s/luz = 0.37)*
+
+```{r}
+#Uma vez que ambas as condições seguem a normalidade, aplica-se um Teste t de Student
+Teste_t_Ensaio_2_sem_zeros <- t.test(ensaio_2_sem_zeros$`Raiz registada (mm)` ~ ensaio_2_sem_zeros$Luz)
+Teste_t_Ensaio_2_sem_zeros
+```
+
+Ao obter um p-value = 6.01e-05 \<\< 0.05, rejeita-se a hipótese nula (h0) e verifica-se que EXISTE uma diferença estatisticamente muito significativa para os diferentes crescimentos das raízes com e sem luz.
+
+*Biologicamente falando, a presença ou ausência de luz AFETA diretamente o crescimento das raízes.*
+
+```{r}
+par(mfrow = c(1, 2), oma = c(3, 0, 0, 0), mar = c(4, 4, 3, 1))
+barplot(tapply(ensaio_1_sem_zeros$`Raiz registada (mm)`, ensaio_1_sem_zeros$Luz, mean), col= c("#F0B232", "#2B3A55"),ylim = c(0, 20), main= "Ensaio 1", xlab = "Luz", ylab = "Raiz registada (mm)")
+
+barplot(tapply(ensaio_2_sem_zeros$`Raiz registada (mm)`, ensaio_2_sem_zeros$Luz, mean), col= c("#F0B232", "#2B3A55"),ylim = c(0, 20), main= "Ensaio 2", xlab = "Luz", ylab = "Raiz registada (mm)")
+par(fig = c(0, 1, 0, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0), new = TRUE)
+plot(0, 0, type = "n", bty = "n", xaxt = "n", yaxt = "n")
+legend("bottom",
+       legend = c("Com luz", "Sem luz"),
+       fill = c("#F0B232", "#2B3A55"),  horiz = TRUE,  bty = "n",  cex = 1.1)
+```
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+## Relação entre o diâmetro inicial e comprimento final da raíz
+
+*Apenas sementes germinadas (n = 96).*
+
+```{r}
+# Só as sementes germinadas (só estas têm raiz medida)
+g <- subset(d, germ == 1)
+```
+
+```{r}
+# Verificar a normalidade das duas variáveis (Teste de Shapiro)
+shapiro.test(g$diam)
+shapiro.test(g$raiz)
+```
+
+*Ambas as variáveis seguem uma distribuição NÃO NORMAL, pois temos ambos os p-value \< 0.05 (diâmetro = 0.02; raiz = 2.6e-09). Por isso se usa a correlação de Spearman, que não assume normalidade.*
+
+```{r}
+cor.test(g$diam, g$raiz, method = "spearman", exact = FALSE)
+```
+
+*Obtemos rho = -0.07 e um p-value = 0.48 \>\> 0.05, logo não existe uma correlação estatisticamente significativa entre o diâmetro inicial e o comprimento da raiz.*
+
+*Esta correlação ignora a luz, o ensaio e o recipiente. Para os considerar, ajusta-se um modelo misto com o recipiente como efeito aleatório:*
+
+```{r}
+g$rec <- as.factor(unlist(g$rec))
+round(coef(summary(lmer(raiz ~ diam + luz + ensaio + (1 | rec), data = g))), 3)
+```
+
+*O coeficiente do diâmetro é 2.33 mm por cada mm de diâmetro, com p-value = 0.19 \> 0.05, ou seja, não é significativo. A luz (p-value \< 0.001) e o ensaio (p-value = 0.04) têm efeito. O valor "0.000" do p-value da luz resulta do arredondamento: o valor real é cerca de 0.00002.*
+
+```{r}
+#| fig-cap: "Comprimento da raiz (mm) em função do diâmetro inicial da semente (mm). A cor indica a luz e a forma do ponto indica o ensaio (círculo = ensaio 1; triângulo = ensaio 2)."
+plot(g$diam, g$raiz, col = ifelse(g$luz == "Com luz", "orange", "blue"),
+     pch = g$ensaio + 15, xlab = "Diâmetro inicial (mm)",
+     ylab = "Comprimento da raiz (mm)")
+legend("topleft", legend = c("Com luz", "Sem luz", "Ensaio 1", "Ensaio 2"),
+       col = c("orange", "blue", "black", "black"),
+       pch = c(15, 15, 16, 17), bty = "n")
+```
+
+*Biologicamente falando, o tamanho inicial da semente não permite prever o comprimento da raiz nesta experiência. A diferença entre as raízes é explicada sobretudo pela luz.*
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+# Discussion (4/20)
+
+### Efeito NacL
+
+Primeiramente foram analisados os resultados em resposta à variável X2 (\[NaCl\]) e verificámos que nenhuma semente germinou em qualquer teste de salinidade \> 0.
+
+**Contexto biológico**: O NaCl impede a germinação das lentilhas, mesmo na concentração mais baixa testada (0.05%). A presença de sal reduz o potencial hídrico, dificultando a absorção de água pelas sementes, e pode ser tóxico para o embrião. Como a separação entre os grupos é total (0 vs. todos), o teste serve apenas para o confirmar formalmente.
+
+### Efeito luz
+
+Aplicando os testes estatísticos aos dados TOTAIS, incluindo as sementes que não germinaram, concluimos que não existem diferenças estatísticas significativamente relevantes para assumir que a luz tem influência direta no desenvolvimento das raízes.
+
+Decidimos então filtrar todos os valores de germinação nulos da nossa análise, resultado da plantação com NaCl, uma vez que nenhuma raíz se desenvolveu, independentemente da concentração.
+
+Aplicando os testes estatísticos apenas aos valores positivos (que indicavam desenvolvimento), podemos concluir que a luz **tem sim** influência direta no desenvolvimento das raízes.
+
+A presença ou ausência de luz **AFETA** diretamente o crescimento das raízes, uma vez que os tamanhos registados na condição "SEM luz" são muito maiores que na condição contrária.
+
+Podemos concluir que as raízes crescem quase o dobro na ausência de luz, evidenciando um comportamento clássico de muitas plantas.
+
+**Contexto biológico**: Estes valores resultam de um mecanismo de germinação presente em muitas plantas, onde o seu desenvolvimento segue dois caminhos distintos, entre a parte aérea e a zona radicular. A plântula necessita de muita energia para desenvolver a parte aérea para a procura de luz para a fotossíntese, o que provoca uma enorme necessidade nutricional. Investe todas as reservas nutricionais e energia da semente no desenvolvimento das raízes no solo para suprir as necessidades numa fase de vida inicial.
+
+## Answering the question (1/20)
+
+**Concentração de NaCl x germinação:**
+
+Não há germinação na presença de qualquer concentração de NaCl.
+
+A germinação depende da entrada de água na semente, mas o NaCl dificulta esse processo ao provocar stress osmótico e oxidativo entre o ambiente e a semente, causar toxicidade iónica e bloquear a mobilização de reservas e hormonas necessárias ao crescimento. Isto ocorre sobretudo porque as lentilhas são glicófitas (não toleram sal). Além disso, as concentrações testadas podem ter sido demasiado elevadas para permitir a germinação, mesmo as mais baixas.
+
+**Luminosidade x Crescimento da raiz**
+
+Durante a germinação, o embrião segue duas vias de desenvolvimento: a zona radicular e a zona aérea. Na escuridão, a parte aérea cresce mais para procurar luz. Para sustentar nutricionalmente esse crescimento, ocorre um maior desenvolvimento radicular para acompanhar as necessidades da planta.
+
+**Diâmetro da semente x Crescimento da raiz**
+
+O crescimento da raiz não foi influenciado diretamente pelo diâmetro inicial da lentilha.
+
+Inicialmente, sementes maiores favorecem o crescimento radicular por possuírem mais reservas energéticas. Contudo, após esgotadas essas reservas, o crescimento depende da fotossíntese, explicando porque, a longo prazo, o diâmetro não é um fator marcante.
+
+## If repeating the work (1/20)
+
+Caso repetíssemos o trabalho, realizaríamos inicialmente uma pesquisa bibliográfica mais aprofundada sobre os efeitos da salinidade na germinação das lentilhas, complementada por ensaios-piloto que permitissem selecionar concentrações de NaCl mais adequadas. Uma vez que nenhuma das sementes expostas ao sal germinou, seria pertinente testar concentrações inferiores e intervalos mais reduzidos, procurando identificar uma eventual relação entre a salinidade, a germinação e o crescimento radicular.
+
+Relativamente ao desenho experimental, utilizaríamos várias caixas independentes por tratamento e aleatorizaríamos a sua atribuição aos tratamentos, assim como a disposição dos recipientes, de modo a reduzir a pseudorreplicação e possíveis fatores de confundimento. Procuraríamos também monitorizar a temperatura, a humidade e a ventilação, garantindo uma maior uniformidade das condições experimentais.
+
+Outra melhoria consistiria na realização de medições diárias da germinação e do comprimento radicular, permitindo avaliar não apenas o resultado final, mas também a evolução temporal destes processos.
+
+Ao longo do trabalho surgiram novas questões de investigação, nomeadamente se a ausência de germinação nos tratamentos salinos corresponde a uma inibição temporária ou a uma perda de viabilidade das sementes. Esta questão poderia ser investigada através da transferência das sementes expostas ao NaCl para um meio sem sal.
+
+Relativamente à luminosidade, seria interessante investigar o efeito de diferentes intensidades luminosas e fotoperíodos, em vez de considerar exclusivamente a presença ou ausência de luz. Poderiam ainda ser estudados outros fatores ambientais, como a temperatura ou o pH do meio, e a sua influência na germinação e no desenvolvimento radicular.
+
+Estas alterações permitiriam melhorar o rigor do desenho experimental, aumentar a capacidade de interpretação dos resultados e aprofundar a compreensão dos fatores que condicionam o desenvolvimento inicial das lentilhas.
+
+# Data collection
+
+Uma vez que o projeto de plantação foi feito em casa e depois dividido por todos os elementos do grupo, não temos quaisquer fotos juntos. Achámos que seria a maneira mais prática e rápida de organizar todo o trabalho, uma vez que tivemos de mudar de projeto numa questão de dias (a ideia anterior das formigas foi "Mission Failed").
+
+No entanto temos algumas fotos do projeto inicial e do desenvolvimento das raízes das lentilhas, ao longo de vários dias.
+```{r, echo=FALSE, out.width="60%", fig.align="center"}
+knitr::include_graphics(c("Foto_Projeto_Lentilhas.jpeg", "Foto_Lentilhas_Inicio.jpeg", "Foto_Lentilhas_Meio.jpeg", "Foto_Lentilhas_Fim.jpeg"))
+```
+
+# References (1/20)
+
+Ghassemi-Golezani, K., Chadordooz-Jeddi, A., Zehtab-Salmasi, S. (2014). Effects of seed size and aging on field performance of lentil (Lens culinaris Medik.) under different irrigation treatments. Acta agriculturae Slovenica, 103(2). <https://dlib.si/stream/URN:NBN:SI:DOC-BSSPSGAS/331509fe-b104-4a9a-a7d8-2c4884d14c08/PDF>
+
+Hossain, M.S., Alam, M.U., Rahman, A., Hasanuzzaman, M., Nahar, K., Al Mahmud, J., Fujita, M. (2017). Use of iso-osmotic solution to understand salt stress responses in lentil (Lens culinaris Medik.) <https://agris.fao.org/search/en/records/65e007b37c7033e84befd2fb>
+
+Borges, J.B., David, A.M.S.S., Paraizo, E.A., Freitas, H.K.C., Santos, J.R.P., Fernandes, I.P.S., Barbosa, R.S. (2026). Germination and vigor of lentil seeds under osmotic stress. Ciência Rural, 56(1). DOI: 10.1590/0103-8478cr20240321 <https://doaj.org/article/5c656a64b4014298a7443f985c8ca9ba>
