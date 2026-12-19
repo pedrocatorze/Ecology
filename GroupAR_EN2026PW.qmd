@@ -357,6 +357,8 @@ legend("topleft", legend = c("Com luz", "Sem luz", "Ensaio 1", "Ensaio 2"),
 
 # Discussion (4/20)
 
+Durante a realização desta experiência foi possível perceber que a presença de sal impede por completo a germinação das lentilhas: nenhuma semente germinou, mesmo com a concentração mais baixa que testámos. Nas sementes que germinaram, a luz fez diferença, uma vez que as raízes cresceram quase o dobro no escuro em comparação com o que cresceram na presença de luz. Conseguimos também perceber que oo tamanho inicial da semente não teve influência no crescimento da raiz.
+
 ### Efeito NacL
 
 Primeiramente foram analisados os resultados em resposta à variável X2 (\[NaCl\]) e verificámos que nenhuma semente germinou em qualquer teste de salinidade \> 0.
@@ -414,6 +416,7 @@ Estas alterações permitiriam melhorar o rigor do desenho experimental, aumenta
 Uma vez que o projeto de plantação foi feito em casa e depois dividido por todos os elementos do grupo, não temos quaisquer fotos juntos. Achámos que seria a maneira mais prática e rápida de organizar todo o trabalho, uma vez que tivemos de mudar de projeto numa questão de dias (a ideia anterior das formigas foi "Mission Failed").
 
 No entanto temos algumas fotos do projeto inicial e do desenvolvimento das raízes das lentilhas, ao longo de vários dias.
+
 ```{r, echo=FALSE, out.width="60%", fig.align="center"}
 knitr::include_graphics(c("Foto_Projeto_Lentilhas.jpeg", "Foto_Lentilhas_Inicio.jpeg", "Foto_Lentilhas_Meio.jpeg", "Foto_Lentilhas_Fim.jpeg"))
 ```
