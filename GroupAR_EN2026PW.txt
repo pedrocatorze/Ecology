@@ -1,0 +1,20 @@
+Lentilhas no escuro
+De que forma a luz, o NaCl e o diâmetro inicial se relaciona com a germinação e o crescimento radicular
+Bernardo Lavado , Mariana Capela , Pedro Catorze 63506, Sofia Rocha 62516
+Pacote de lentilhas
+9/11/2026 e 15/11/2026
+Ensaio, Início, Luz, NaCl (%), Recipiente, Lentilha, ID, Diâmetro inicial (mm), Raiz registada (mm), Germinou (observado), Observações, ID recipiente único
+Número do ensaio: 1 ou 2
+Data de início: 03/11/2026 ou 09/11/2026
+Condição de luz: Com luz ou Sem luz
+Percentagem de NaCl: 0; 0,05; 0,10; 0,25; 0,50 
+Número do recipiente: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+Identificação da lentilha dentro de cada recipiente: a, b, c
+Identificação das lentilhas incluindo o número do recipiente: 1a, 1b, 1c, 2a, 2b, 2c, 3a, 3b, 3c, 4a, 4b, 4c, 5a, 5b, 5c, 6a, 6b, 6c, 7a, 7b, 7c, 8a, 8b, 8c, 9a, 9b, 9c, 10a, 10b, 10c
+Diâmetro de cada lentilha medido em mm.
+Comprimento de cada raíz medido em mm.
+Registo da germinação: se germinou (1), se não germinou (0).
+Notas de eventuais observações.
+Identificação dos recipientes incluindo o ensaio, o tratamento de luz e a percentagem de NaCl.
+Identificação das sementes individualmente incluindo o ensaio, o tratamento de luz, a percentagem de NaCl e a letra de cada lentilha.
+324
